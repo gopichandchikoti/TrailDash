@@ -11,7 +11,7 @@ collecting amber light tokens as the trail gets faster.
 TrailDash runs on Android phones and in the Godot editor for desktop testing. No account, backend,
 ads or network connection is required.
 
-> Android package: **com.portfolio.traildash** ? Android **7.0 / API 24+** ? Source version **0.1.0**
+> Android package: **com.portfolio.traildash** · Android **7.0 / API 24+** · Source version **0.1.0**
 
 ## Download (Android)
 
@@ -20,9 +20,9 @@ ads or network connection is required.
 This URL stays the same. Every successful push to `main`, including documentation changes, checks the
 source, builds and verifies the APK, then replaces the `latest-build` preview download. A failing
 build leaves the previous working download available. Also:
-[SHA-256 checksum](https://github.com/gopichandchikoti/TrailDash/releases/download/latest-build/TrailDash-preview.apk.sha256) ?
-[build identity and evidence](https://github.com/gopichandchikoti/TrailDash/releases/download/latest-build/build-evidence.json) ?
-[release notes](https://github.com/gopichandchikoti/TrailDash/releases/tag/latest-build) ?
+[SHA-256 checksum](https://github.com/gopichandchikoti/TrailDash/releases/download/latest-build/TrailDash-preview.apk.sha256) ·
+[build identity and evidence](https://github.com/gopichandchikoti/TrailDash/releases/download/latest-build/build-evidence.json) ·
+[release notes](https://github.com/gopichandchikoti/TrailDash/releases/tag/latest-build) ·
 [all releases](https://github.com/gopichandchikoti/TrailDash/releases).
 
 **Install:** download the APK on an Android phone, allow installation from the browser or file manager
@@ -41,7 +41,7 @@ update this installation in place. Production signing and physical-phone release
 | --- | --- |
 | **Run** | Three lanes, smooth lane changes, jump over cargo, slide under gates, go around garden pylons |
 | **Progression** | Speed rises from 12 to 26 m/s; five difficulty bands; seeded procedural rows with an adjacent open route |
-| **Score** | Distance, light tokens and consecutive-token combos up to 4?; best score and distance saved locally |
+| **Score** | Distance, light tokens and consecutive-token combos up to 4×; best score and distance saved locally |
 | **Rewards** | Earned tokens unlock coral and lilac courier colors for 60 tokens each; badges at 500, 1,500 and 3,000 m |
 | **Controls** | Four swipe directions, optional touch buttons, keyboard fallback and remappable keyboard bindings |
 | **Session** | Tutorial, countdown, pause, results, retry and main menu; backgrounding/Android Back pauses play |
@@ -66,8 +66,9 @@ Open `project.godot` and press **F5**, or run `& $env:GODOT_BIN --path .`.
 1. Choose **Let's run**. First-time players see the tutorial, followed by a three-second countdown.
 2. Swipe left/right to change lane, up to jump coral cargo, down to slide under mint gates.
    Tall garden pylons require a lane change. Touch buttons provide the same actions.
-3. Follow amber rings. Consecutive collections raise the multiplier to 4?; missing a ring resets it.
+3. Follow amber rings. Consecutive collections raise the multiplier to 4×; missing a ring resets it.
 4. Tap Pause, press Android Back, or leave the app to pause. Resume explicitly when ready.
+   On the first screen, Android Back leaves the app.
 5. After a collision, inspect your score, distance, tokens and best streak. **Run it back** starts fresh.
 6. Open Settings for audio, haptics, reduced effects, touch buttons, battery mode and key bindings.
    Courier colors uses tokens from completed runs; choosing an owned color is free.
@@ -150,7 +151,7 @@ key is missing, incomplete or different. PRs use a throwaway key and cannot upda
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py'
 ```
 
-The suite includes **30,174 GDScript assertions**, 10,000 seeded rows, a three-minute simulation using
+The suite includes **30,192 GDScript assertions**, 10,000 seeded rows, a three-minute simulation using
 the actual player/world code and Python release-tool checks. It covers input cancellation/HUD routing,
 state transitions, fairness, scores, save recovery and return-to-menu resets. Assertion counts are not
 coverage percentages. Engine errors fail the checks even if Godot exits with code zero.
@@ -190,12 +191,13 @@ production signing remain unverified. The 60 FPS target is a budget, not a measu
   rendered correctly with `-gpu host`; the affected SwiftShader configuration did not.
 - A shader-cache recompile warning at startup has been observed; repeated program-link failures need logs.
 - Saving failure shows a warning and preserves the previous save. Validated backup recovery is explicit.
+  If the save and its backup are both damaged, **Start a new save** sets them aside and saving works again.
 - Android downgrade/signature refusal: verify version/certificate in the release evidence. Avoid
   uninstalling unless you accept losing local progress; same-key newer previews preserve it.
 
 ## Third-party software
 
 Godot Engine and its bundled default font include third-party components; full engine and dependency
-license texts are available in **Settings ? Credits & licenses**. Original geometry, icon and synthesized
+license texts are available in **Settings → Credits & licenses**. Original geometry, icon and synthesized
 sounds are authored for TrailDash; no proprietary runner assets were copied. See [asset notices](ASSET_LICENSES.md).
 The owner has not selected a public source/art license.

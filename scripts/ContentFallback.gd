@@ -48,5 +48,6 @@ const JSON_TEXT: String = (
 	+ "con and synthesized sounds.\\nMade with Godot Engine · godotengine.org/"
 	+ 'license","save.warning":"Progress could not be saved. Your previous sa'
 	+ 've is preserved.","save.retry":"Retry saving","save.restore":"Restore '
-	+ 'recovered progress","assets.icon":"res://assets/icon.svg"}}}'
+	+ 'recovered progress","save.fresh":"Start a new save","assets.icon":"res'
+	+ '://assets/icon.svg"}}}'
 )

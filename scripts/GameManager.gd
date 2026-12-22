@@ -142,6 +142,9 @@ func _navigate(action: String) -> void:
 		"save_restore":
 			save.restore_recovered()
 			_show(page)
+		"save_fresh":
+			save.start_fresh()
+			_show(page)
 		_:
 			_move(action)
 
@@ -267,8 +270,9 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		if is_instance_valid(ui) and ui.is_inside_tree():
 			_pause()
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and page != "home":
 		_back()
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+	elif what in [NOTIFICATION_WM_GO_BACK_REQUEST, NOTIFICATION_WM_CLOSE_REQUEST]:
+		# Android players expect Back on the first screen to leave the app.
 		save.save()
 		get_tree().quit()
