@@ -75,6 +75,7 @@
       "save.warning": "Progress could not be saved. Your previous save is preserved.",
       "save.retry": "Retry saving",
       "save.restore": "Restore recovered progress",
+      "save.fresh": "Start a new save",
       "assets.icon": "res://assets/icon.svg"
     }
   }

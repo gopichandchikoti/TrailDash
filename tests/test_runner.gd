@@ -293,8 +293,7 @@ func _test_scene() -> void:
 	check(scene.page == "results", "hit produces results")
 	scene._action("start")
 	check(scene.run.score() == 0 and scene.page == "countdown", "retry fresh run")
-	for suffix in ["", ".bak", ".tmp"]:
-		if FileAccess.file_exists(scene.save.path + suffix):
-			DirAccess.remove_absolute(scene.save.path + suffix)
+	SaveChecks.clean_up(scene.save.path)
 	scene.queue_free()
 	await process_frame
+	SaveChecks.run(root, check)

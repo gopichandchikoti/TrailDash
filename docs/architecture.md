@@ -56,7 +56,9 @@ only RUNNING advances simulation. Countdown also freezes on interruption.
 
 Versioned local JSON stores best score/distance, lifetime tokens, unlocked courier colors and settings.
 Writes use a temporary file, retain the previous valid backup, then rename. Invalid/unsupported data
-is reported and preserved; validated backup is used when possible. No personal data or egress.
+is reported and preserved; validated backup is used when possible. With no valid backup, the player can
+start a new save: the damaged files are renamed to `*.rejected-<ticks>`, never deleted. Each temporary file
+is read back and validated before it replaces the save, so a full disk cannot leave a cut-off one. No personal data or egress.
 Uninstall removes progress; same-key APK updates preserve it. Debug signing is for local validation.
 
 ## Verification and remaining release gates

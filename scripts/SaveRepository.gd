@@ -72,6 +72,18 @@ func restore_recovered() -> bool:
 	return save()
 
 
+## The save and its backup are both unusable: set them aside and keep this session's progress from here on.
+func start_fresh() -> bool:
+	if writable or recovery_available:
+		return false
+	var mark := ".rejected-" + str(Time.get_ticks_usec())
+	for damaged in [path, path + ".bak"]:
+		if FileAccess.file_exists(damaged) and DirAccess.rename_absolute(damaged, damaged + mark) != OK:
+			return false
+	writable = true
+	return save()
+
+
 func save() -> bool:
 	if not writable:
 		return false
@@ -82,6 +94,10 @@ func save() -> bool:
 		return false
 	file.store_string(JSON.stringify(data))
 	file.close()
+	# A full disk can cut the file short without an error; never replace a good save with that.
+	if not _valid(_read_json(temp)):
+		issue = true
+		return false
 	if FileAccess.file_exists(path):
 		var error := DirAccess.copy_absolute(path, path + ".bak")
 		if error != OK:

@@ -254,6 +254,8 @@ func _warning(save: SaveRepository) -> void:
 		_button(box, "save.restore", "save_restore")
 	elif save.writable:
 		_button(box, "save.retry", "save_retry")
+	else:
+		_button(box, "save.fresh", "save_fresh")
 
 
 func _button(parent: Node, key: String, action: String, primary: bool = false) -> Button:
